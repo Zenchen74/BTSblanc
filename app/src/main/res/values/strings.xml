@@ -19,6 +19,7 @@
     <string name="titre_air">Qualité de l\'air</string>
     <string name="format_pm25">PM2,5 : %1$.1f µg/m³</string>
     <string name="air_indisponible">Qualité de l\'air indisponible</string>
+    <string name="app_name" />
 
     )
     <string-array name="libelles_aqi">
