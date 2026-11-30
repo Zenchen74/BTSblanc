@@ -17,6 +17,9 @@
         <action
             android:id="@+id/action_meteoFragment_to_meteoDetailsFragment"
             app:destination="@id/meteoDetailsFragment" />
+        <action
+            android:id="@+id/action_meteoFragment_to_avisFragment"
+            app:destination="@id/avisFragment" />
     </fragment>
     <fragment
         android:id="@+id/meteoDetailsFragment"
@@ -26,4 +29,9 @@
             android:name="Temp"
             app:argType="string" />
     </fragment>
+    <fragment
+        android:id="@+id/avisFragment"
+        android:name="com.example.mvvm_note.ui.fragment.AvisFragment"
+        android:label="AvisFragment"
+        tools:layout="@layout/fragment_avis" />
 </navigation>

@@ -11,6 +11,10 @@
     <string name="details">Détails</string>
     <string name="avis">Avis</string>
     <string name="titre_avis_seance">Avis séance</string>
+    <string name="format_seance_terre">Séance terre : %1$s</string>
+    <string name="format_seance_eau">Séance eau : %1$s</string>
+    <string name="maintenue">Maintenue</string>
+    <string name="annulee">Annulée</string>
     <string name="meteo_pas_chargee">Les données météo ne sont pas encore chargées</string>
     <string name="format_temperature">%1$.1f °C</string>
     <string name="format_details">%1$s · humidité %2$d&#160;%%</string>

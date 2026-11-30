@@ -13,12 +13,9 @@ import androidx.navigation.fragment.NavHostFragment;
 
 import com.bumptech.glide.Glide;
 import com.example.mvvm_note.R;
-import com.example.mvvm_note.data.model.AirPollution;
 import com.example.mvvm_note.data.model.Weather;
 import com.example.mvvm_note.databinding.FragmentMeteoBinding;
-import com.example.mvvm_note.domain.AvisSeance;
 import com.example.mvvm_note.viewmodel.MeteoViewModel;
-import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 import dagger.hilt.android.AndroidEntryPoint;
 
@@ -91,27 +88,9 @@ public class MeteoFragment extends Fragment {
         });
 
         binding.buttonAvis.setOnClickListener(v -> {
-            Weather meteo = viewModel.getMeteo().getValue();
-            AirPollution air = viewModel.getAirPollution().getValue();
-            if (meteo == null || meteo.getMain() == null || air == null) {
-                Toast.makeText(requireContext(), R.string.meteo_pas_chargee,
-                        Toast.LENGTH_SHORT).show();
-                return;
-            }
-            double temp = meteo.getMain().getTemperature();
-            int aqi = air.getAqi();
-
-            boolean terre = AvisSeance.terreMaintenue(aqi, temp);
-            boolean eau = AvisSeance.eauMaintenue(aqi, temp);
-
-            String message = "Séance terre : " + (terre ? "Maintenue" : "Annulée") + "\n"
-                    + "Séance eau : " + (eau ? "Maintenue" : "Annulée");
-
-            new MaterialAlertDialogBuilder(requireContext())
-                    .setTitle(R.string.titre_avis_seance)
-                    .setMessage(message)
-                    .setPositiveButton(android.R.string.ok, null)
-                    .show();
+            NavDirections action =
+                    MeteoFragmentDirections.actionMeteoFragmentToAvisFragment();
+            NavHostFragment.findNavController(this).navigate(action);
         });
 
     }
