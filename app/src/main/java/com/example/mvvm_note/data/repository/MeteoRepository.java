@@ -7,6 +7,7 @@ import androidx.lifecycle.MutableLiveData;
 
 import com.example.mvvm_note.BuildConfig;
 import com.example.mvvm_note.data.api.OpenWeatherService;
+import com.example.mvvm_note.data.model.AirPollution;
 import com.example.mvvm_note.data.model.Forecast;
 import com.example.mvvm_note.data.model.Weather;
 
@@ -26,6 +27,8 @@ public class MeteoRepository {
             new MutableLiveData<>();
     private final MutableLiveData<Forecast> previsions =
             new MutableLiveData<>();
+    private final MutableLiveData<AirPollution> airPollution =
+            new MutableLiveData<>();
 
     private final MutableLiveData<String> erreur =
             new MutableLiveData<>();
@@ -42,6 +45,11 @@ public class MeteoRepository {
     public LiveData<Forecast> getPrevisions() {
         return previsions;
     }
+
+    public LiveData<AirPollution> getAirPollution() {
+        return airPollution;
+    }
+
     public LiveData<String> getErreur() {
         return erreur;
     }
@@ -110,6 +118,30 @@ public class MeteoRepository {
         });
     }
 
+    public void chargerQualiteAir(double lat, double lon) {
+        // Pas de "units" ni de "lang" pour cet endpoint
+        Call<AirPollution> call = service.getAirPollution(
+                lat, lon, BuildConfig.OWM_API_KEY);
+
+        call.enqueue(new Callback<AirPollution>() {
+
+            @Override
+            public void onResponse(Call<AirPollution> call,
+                                   Response<AirPollution> response) {
+                if (response.isSuccessful() && response.body() != null) {
+                    airPollution.setValue(response.body());
+                    erreur.setValue(null);
+                } else {
+                    erreur.setValue("" + response.code());
+                }
+            }
+
+            @Override
+            public void onFailure(Call<AirPollution> call,
+                                  Throwable t) {
+                erreur.setValue("Échec réseau : " + t.getMessage());
+            }
+        });
+    }
+
 }
-
-
