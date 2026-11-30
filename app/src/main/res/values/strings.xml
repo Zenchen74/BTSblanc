@@ -1,27 +1,25 @@
 
 <resources>
-   )
     <string name="title_notes_list">Mes notes</string>
     <string name="title_note_create">Nouvelle note</string>
 
-)
     <string name="notes_empty">Aucune note pour l\'instant.\nAppuyez sur « Créer une note » pour commencer.</string>
     <string name="action_add_note">Créer une note</string>
 
     <!-- Écran création -->
     <string name="actualiser">Actualiser</string>
     <string name="details">Détails</string>
+    <string name="avis">Avis</string>
+    <string name="titre_avis_seance">Avis séance</string>
     <string name="meteo_pas_chargee">Les données météo ne sont pas encore chargées</string>
     <string name="format_temperature">%1$.1f °C</string>
     <string name="format_details">%1$s · humidité %2$d&#160;%%</string>
 
- )
     <string name="titre_air">Qualité de l\'air</string>
     <string name="format_pm25">PM2,5 : %1$.1f µg/m³</string>
     <string name="air_indisponible">Qualité de l\'air indisponible</string>
-    <string name="app_name" />
+    <string name="app_name">OpenWeather</string>
 
-    )
     <string-array name="libelles_aqi">
         <item>Bon</item>
         <item>Correct</item>
